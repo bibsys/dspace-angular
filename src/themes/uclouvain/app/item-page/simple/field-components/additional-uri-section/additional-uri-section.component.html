@@ -1,0 +1,7 @@
+<ul *ngIf="links.length > 0" class="list-unstyled mb-0">
+  <li *ngFor="let link of links" class="mb-2">
+    <a class="additional-link" [href]="link.url" target="_blank" rel="noopener noreferrer">
+      <i class="fas fa-arrow-up-right-from-square fa-sm mr-2"></i>{{ link.title }}
+    </a>
+  </li>
+</ul>
