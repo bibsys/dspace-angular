@@ -1,0 +1,8 @@
+// Show the user's name next to the user icon, truncated if too long
+.dropdownLogout span {
+  display: table-cell;
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: .5rem;
+}

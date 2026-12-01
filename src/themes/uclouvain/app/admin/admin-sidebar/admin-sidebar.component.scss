@@ -1,0 +1,12 @@
+:host {
+  border-right: 2px solid var(--ds-admin-sidebar-bg);
+
+  // White header: gears and "Administration" title in black
+  nav#admin-sidebar div#sidebar-header-container {
+    color: var(--ds-admin-sidebar-header-color);
+
+    #admin-sidebar-logo {
+      font-size: 1.4rem;
+    }
+  }
+}
