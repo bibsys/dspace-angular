@@ -2,10 +2,39 @@
 
 :root {
   --ds-header-logo-height: 40px;
-  --ds-banner-text-background: rgba(0, 0, 0, 0.45);
+  --ds-banner-text-background: rgba(0, 0, 0, 0.25);
   --ds-banner-background-gradient-width: 300px;
+  --uclouvain-brand-color: #{$dial-num-color};
+  // Translucent brand tint laid over the home page banner photo
+  --uclouvain-banner-overlay: #{rgba($dial-num-color, 0.45)};
+  // Zoom level of the home page banner picture (1 = whole picture)
+  --uclouvain-banner-zoom: 1.1;
+  // White / green fade on both sides of the banner, hiding the ends of the picture
+  --uclouvain-banner-edge-fade-width: clamp(100px, 45vw, 550px);
+  --uclouvain-banner-edge-fade-solid: 40%;
+  --uclouvain-banner-edge-color: #dde7e0;
+  // Light sage for headings/hover on the green footer
+  --uclouvain-footer-title-color: #{mix(#fff, $dial-num-color, 72%)};
   --ds-home-news-link-color: #{$green};
   --ds-home-news-link-hover-color: #{darken($green, 15%)};
-  --ds-header-navbar-border-bottom-color: #{$green};
+  // Header / navbar
+  --ds-header-navbar-border-bottom-color: #{$dial-num-color};
+  --ds-header-navbar-border-bottom-width: 5px;
+  --ds-header-icon-color: #{$gray-800};
+  --ds-header-icon-color-hover: #{$dial-num-color};
+  --ds-navbar-link-color: #{$gray-800};
+  --ds-navbar-link-color-hover: #{$dial-num-color};
+  --uclouvain-brand-color-dark: #{darken($dial-num-color, 7%)};
+  --uclouvain-system-font: #{$uclouvain-system-font-stack};
+  // Admin sidebar
+  --ds-admin-sidebar-bg: #{darken($dial-num-color, 55%)};
+  --ds-admin-sidebar-active-bg: #{darken($dial-num-color, 13%)};
+  --ds-admin-sidebar-header-bg: #ffffff;
+  --ds-admin-sidebar-header-color: #000000;
+  --ds-admin-sidebar-item-padding: 0.65rem;
+  // Scrollbar of the admin sidebar (DSpace computes it from its own blue sidebar color)
+  --ds-dark-scrollbar-bg: #{darken($dial-num-color, 13%)};
+  --ds-dark-scrollbar-alt-bg: #{darken($dial-num-color, 11%)};
+  --ds-dark-scrollbar-fg: #{lighten($dial-num-color, 12%)};
 }
 

@@ -26,7 +26,9 @@ import {
 import { environment } from 'src/environments/environment';
 
 import { PUBLICATION_CLAIMS_PATH } from './admin/admin-notifications/admin-notifications-routing-paths';
+import { getCollectionPageRoute } from './collection-page/collection-page-routing-paths';
 import { AuthService } from './core/auth/auth.service';
+import { CollectionDataService } from './core/data/collection-data.service';
 import { ConfigurationDataService } from './core/data/configuration-data.service';
 import { AuthorizationDataService } from './core/data/feature-authorization/authorization-data.service';
 import { FeatureID } from './core/data/feature-authorization/feature-id';
@@ -39,6 +41,7 @@ import {
 import { RemoteData } from './core/data/remote-data';
 import { Section } from './core/layout/models/section.model';
 import { SectionDataService } from './core/layout/section-data.service';
+import { Collection } from './core/shared/collection.model';
 import { ConfigurationProperty } from './core/shared/configuration-property.model';
 import { getFirstCompletedRemoteData } from './core/shared/operators';
 import { ThemedCreateCollectionParentSelectorComponent } from './shared/dso-selector/modal-wrappers/create-collection-parent-selector/themed-create-collection-parent-selector.component';
@@ -82,6 +85,7 @@ export class MenuResolverService  {
     protected authService: AuthService,
     protected sectionDataService: SectionDataService,
     protected configService: ConfigurationDataService,
+    protected collectionDataService: CollectionDataService,
   ) {
   }
 
@@ -186,8 +190,53 @@ export class MenuResolverService  {
       })));
     });
 
+    this.createCollectionsMenu();
     this.createStatisticsMenu();
     return this.waitForMenu$(MenuID.PUBLIC);
+  }
+
+  /**
+   * Add a "Collections" dropdown to the public navbar, with one link per collection (sorted by name)
+   */
+  createCollectionsMenu() {
+    this.collectionDataService.findAll({ elementsPerPage: 100 }).pipe(
+      getFirstCompletedRemoteData(),
+    ).subscribe((collectionsRD: RemoteData<PaginatedList<Collection>>) => {
+      const collections: Collection[] = collectionsRD.hasSucceeded ? [...collectionsRD.payload.page] : [];
+      if (collections.length === 0) {
+        return;
+      }
+      collections.sort((a, b) => (a.name ?? '').localeCompare(b.name ?? '', undefined, { sensitivity: 'base' }));
+
+      const menuList: any[] = collections.map((collection: Collection, index: number) => ({
+        id: `collections_${collection.id}`,
+        parentID: 'collections',
+        active: false,
+        visible: true,
+        index,
+        model: {
+          type: MenuItemType.LINK,
+          text: collection.name,
+          link: getCollectionPageRoute(collection.id),
+        } as LinkMenuItemModel,
+      }));
+
+      // the parent menu should be added after the children
+      menuList.push({
+        id: 'collections',
+        active: false,
+        visible: true,
+        index: 0,
+        model: {
+          type: MenuItemType.TEXT,
+          text: 'menu.section.collections',
+        } as TextMenuItemModel,
+      });
+
+      menuList.forEach((menuSection) => this.menuService.addSection(MenuID.PUBLIC, Object.assign(menuSection, {
+        shouldPersistOnRouteChange: true,
+      })));
+    });
   }
 
   createStatisticsMenu() {
@@ -246,7 +295,7 @@ export class MenuResolverService  {
           {
             id: 'statistics',
             active: false,
-            visible: true,
+            visible: environment.layout.navbar.showStatistics,
             index: 1,
             model: {
               type: MenuItemType.TEXT,

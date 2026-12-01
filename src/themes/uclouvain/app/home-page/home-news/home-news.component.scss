@@ -1,0 +1,188 @@
+:host {
+  display: block;
+
+  div.background-image-container {
+    color: white;
+    position: relative;
+    font-weight: 600;
+    // Keep the negative z-index layers (photo + tint) inside the banner
+    isolation: isolate;
+    overflow: hidden; // clip the zoomed background image
+    background-color: var(--uclouvain-brand-color);
+
+    .background-image > img {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      // Keep the book (left part of the picture) against the left edge
+      object-position: left 60%;
+      // Zoom anchored on the left edge (1 = no zoom)
+      transform: scale(var(--uclouvain-banner-zoom, 1));
+      transform-origin: left 60%;
+    }
+
+    // Same fade on the left / right borders, hiding the ends of the picture
+    // (opaque on its outer part, then transparent).
+    // Painted in DOM order: picture < fades < tint, all below the text.
+    .edge-fade {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      width: var(--uclouvain-banner-edge-fade-width);
+      pointer-events: none;
+      --edge-fade-gradient: var(--uclouvain-banner-edge-color) 0%,
+        var(--uclouvain-banner-edge-color) var(--uclouvain-banner-edge-fade-solid),
+        transparent 100%;
+    }
+
+    .edge-fade-left {
+      left: 0;
+      background: linear-gradient(to right, var(--edge-fade-gradient));
+    }
+
+    .edge-fade-right {
+      right: 0;
+      background: linear-gradient(to left, var(--edge-fade-gradient));
+    }
+
+    // Translucent brand tint over the photo
+    .banner-tint {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-color: var(--uclouvain-banner-overlay);
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+
+      &:before, &:after {
+        content: '';
+        display: block;
+        width: var(--ds-banner-background-gradient-width);
+        height: 100%;
+        top: 0;
+        position: absolute;
+      }
+
+      &:before {
+        background: linear-gradient(to left, var(--ds-banner-text-background), transparent);
+        left: calc(-1 * var(--ds-banner-background-gradient-width));
+
+      }
+
+      &:after {
+        background: linear-gradient(to right, var(--ds-banner-text-background), transparent);
+        right: calc(-1 * var(--ds-banner-background-gradient-width));
+      }
+
+      background-color: var(--ds-banner-text-background);
+    }
+
+
+    small.credits {
+      a {
+        color: inherit;
+      }
+
+      opacity: 0.3;
+      position: absolute;
+      right: var(--bs-spacer);
+      bottom: 0;
+    }
+  }
+
+  .jumbotron {
+    background-color: transparent;
+    // The bottom margin used to stick out below the darkened band (visible strip at the
+    // bottom of the banner): turn it into padding so the banner keeps the same height
+    margin-bottom: 0;
+    padding-bottom: calc(2rem + 2rem); // Bootstrap padding (2rem) + former margin (2rem)
+
+    @media (min-width: 576px) {
+      padding-bottom: calc(4rem + 2rem); // 4rem from the sm breakpoint
+    }
+  }
+
+  a {
+    color: var(--ds-home-news-link-color);
+
+    @include hover {
+      color: var(--ds-home-news-link-hover-color);
+    }
+  }
+
+  // Hero: centered title + main search bar
+  --search-form-spacing: .5rem;
+  --search-form-background-opacity: .25;
+
+  .main-head .display-3 {
+    margin: 0;
+    font-size: 4rem;
+    font-weight: 400;
+    word-break: break-word;
+
+    @media (max-width: 575.98px) {
+      font-size: 2.75rem;
+    }
+  }
+
+  .main-head .second-title {
+    margin: .25rem 0 1.75rem;
+    font-size: 1.5rem;
+    font-weight: 300;
+
+    @media (max-width: 575.98px) {
+      font-size: 1.15rem;
+    }
+  }
+
+  // "What is DIAL.num?" block below the hero
+  .home-info .lead {
+    max-width: 760px;
+  }
+}
+
+// Main search form: translucent pill around rounded input + button
+// (same look as the uclouvain-pr / uclouvain-mem home pages)
+:host ::ng-deep ds-search-form {
+  .input-group {
+    margin-bottom: 0;
+    padding: var(--search-form-spacing);
+    border-radius: calc(3 * 1rem);
+    background-color: rgba(255, 255, 255, var(--search-form-background-opacity));
+  }
+
+  input.form-control {
+    margin-right: var(--search-form-spacing);
+    padding-left: 1rem;
+  }
+
+  .btn, input.form-control {
+    border-radius: 1rem !important;
+  }
+
+  // Search button in the theme's main color
+  .search-button {
+    color: #fff;
+    background-color: var(--uclouvain-brand-color);
+    border-color: var(--uclouvain-brand-color);
+
+    &:hover, &:focus {
+      background-color: color-mix(in srgb, var(--uclouvain-brand-color), #000 15%);
+      border-color: color-mix(in srgb, var(--uclouvain-brand-color), #000 15%);
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 .2rem rgba(255, 255, 255, .6);
+    }
+  }
+}
+

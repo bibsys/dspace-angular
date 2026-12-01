@@ -1,0 +1,25 @@
+import { Injectable } from '@angular/core';
+import {
+  ActivatedRouteSnapshot,
+  BaseRouteReuseStrategy,
+} from '@angular/router';
+import isEqual from 'lodash/isEqual';
+
+/**
+ * Same as Angular's default route reuse strategy, except for the routes flagged with
+ * "reloadOnParamChange": those are only reused if their params didn't change.
+ * Needed for pages whose components read the resolved data only once (e.g. the collection page).
+ */
+@Injectable()
+export class ReloadOnParamChangeRouteReuseStrategy extends BaseRouteReuseStrategy {
+
+  shouldReuseRoute(future: ActivatedRouteSnapshot, curr: ActivatedRouteSnapshot): boolean {
+    if (future.routeConfig !== curr.routeConfig) {
+      return false;
+    }
+    if (future.routeConfig?.data?.reloadOnParamChange === true) {
+      return isEqual(future.params, curr.params);
+    }
+    return true;
+  }
+}

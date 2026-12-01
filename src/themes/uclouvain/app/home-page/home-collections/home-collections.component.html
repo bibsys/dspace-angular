@@ -1,0 +1,32 @@
+<section class="container home-collections pb-5" *ngIf="(tiles$ | async) as tiles">
+  <ng-container *ngIf="tiles.length > 0">
+    <h2 class="text-center pb-3">{{ 'home-collections.title' | translate }}</h2>
+    <ul class="collection-grid list-unstyled mb-0">
+      <li *ngFor="let tile of tiles; trackBy: trackById">
+        <a class="collection-tile" [routerLink]="tile.route">
+          <ng-container *ngIf="(tile.logoUrl$ | async) as logoUrl; else noLogo">
+            <img class="collection-tile-image" [src]="logoUrl" alt="" loading="lazy">
+          </ng-container>
+          <ng-template #noLogo>
+            <span class="collection-tile-image collection-tile-placeholder" aria-hidden="true">
+              <i class="fas fa-book-open"></i>
+            </span>
+          </ng-template>
+          <!-- Title at the bottom of the tile; on hover it slides to the top and the description appears below it -->
+          <span class="collection-tile-caption" [class.has-description]="tile.description">
+            <span class="collection-tile-panel">
+              <span class="collection-tile-title">{{ tile.name }}</span>
+              <span class="collection-tile-description" *ngIf="tile.description" aria-hidden="true">
+                <span class="collection-tile-description-text">{{ tile.description }}</span>
+              </span>
+              <span class="collection-tile-read-more" *ngIf="tile.description" aria-hidden="true">
+                <i class="fas fa-arrow-right"></i>
+                {{ 'home-collections.read-more' | translate }}
+              </span>
+            </span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </ng-container>
+</section>

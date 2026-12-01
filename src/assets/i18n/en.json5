@@ -2269,7 +2269,7 @@
 
   "dso-selector.set-scope.community.head": "Select a search scope",
 
-  "dso-selector.set-scope.community.button": "Search all of DSpace",
+  "dso-selector.set-scope.community.button": "Search all of DIAL.num",
 
   "dso-selector.set-scope.community.or-divider": "or",
 
@@ -2666,6 +2666,24 @@
 
   "footer.link.feedback": "Send Feedback",
 
+  "footer.header.quick-links": "Quick links",
+
+  "footer.header.help": "Help",
+
+  "footer.link.ask-question": "Ask a question",
+
+  "footer.header.portals": "Virtual portals",
+
+  "footer.link.donum": "Donum",
+
+  "footer.link.lovaniensia": "Lovaniensia",
+  
+  "footer.link.numeriques": "Numeriques.be",
+
+  "footer.link.europeana": "Europeana",
+
+  "footer.link.gallica": "Gallica",
+
   "footer.link.coar-notify-support": "COAR Notify",
 
   "forgot-email.form.header": "Forgot Password",
@@ -2936,9 +2954,19 @@
 
   "home.title": "Home",
 
-  "home.top-level-communities.head": "Communities in DSpace Cris",
+  "home.top-level-communities.head": "Communities in DIAL.num",
 
   "home.top-level-communities.help": "Search for a collection",
+
+  "home-news.second-title": "Digital showcase of UCLouvain libraries",
+
+  "home-info.what-is": "What is DIAL.num?",
+
+  "home-info.project-description": "DIAL.num, UCLouvain's digital library, showcases many digitalized heritage documents through several major collections.",
+
+  "home-collections.title": "Our collections",
+
+  "home-collections.read-more": "Read more",
 
   "info.end-user-agreement.accept": "I have read and I agree to the End User Agreement",
 
@@ -2976,7 +3004,7 @@
 
   "info.feedback.title": "Feedback",
 
-  "info.feedback.info": "Thanks for sharing your feedback about the DSpace system. Your comments are appreciated!",
+  "info.feedback.info": "Thanks for sharing your feedback about DIAL.num. Your comments are appreciated!",
 
   "info.feedback.email_help": "This address will be used to follow up on your feedback.",
 
@@ -4219,7 +4247,7 @@
 
   "login.form.forgot-password": "Have you forgotten your password?",
 
-  "login.form.header": "Please log in to DSpace",
+  "login.form.header": "Please log in to DIAL.num",
 
   "login.form.new-user": "New user? Click here to register.",
 
@@ -4237,7 +4265,7 @@
 
   "login.breadcrumbs": "Login",
 
-  "logout.form.header": "Log out from DSpace",
+  "logout.form.header": "Log out from DIAL.num",
 
   "logout.form.submit": "Log out",
 
@@ -4454,6 +4482,8 @@
 
   "menu.section.registries_metadata": "Metadata",
 
+  "menu.section.collections": "Collections",
+
   "menu.section.statistics": "Statistics",
 
   "menu.section.statistics.workflow": "Workflow",
@@ -4527,7 +4557,7 @@
   "metric-badges.download": "<span class=\"fa fa-download\" title=\"Downloads\">&nbsp;</span>",
 
 
-  "mydspace.breadcrumbs": "MyDSpace",
+  "mydspace.breadcrumbs": "MyDIAL.num",
 
   "mydspace.description": "",
 
@@ -4589,7 +4619,7 @@
 
   "mydspace.results.in-workflow-for": "In workflow for:",
 
-  "mydspace.search-form.placeholder": "Search in MyDSpace...",
+  "mydspace.search-form.placeholder": "Search in MyDIAL.num...",
 
   "mydspace.show.workflow": "Workflow tasks",
 
@@ -4609,7 +4639,7 @@
 
   "mydspace.status.mydspaceWorkspace": "Workspace",
 
-  "mydspace.title": "MyDSpace",
+  "mydspace.title": "MyDIAL.num",
 
   "mydspace.upload.upload-failed": "Error creating new workspace. Please verify the content uploaded before retry.",
 
@@ -4636,7 +4666,7 @@
 
   "notification.suggestion.please": "Please",
 
-  "nav.browse.header": "All of DSpace",
+  "nav.browse.header": "All of DIAL.num",
 
   "nav.community-browse.header": "By Community",
 
@@ -4652,7 +4682,7 @@
 
   "nav.main.description": "Main navigation bar",
 
-  "nav.mydspace": "MyDSpace",
+  "nav.mydspace": "MyDIAL.num",
 
   "nav.processes": "My Processes",
 
@@ -6493,7 +6523,7 @@
 
   "submission.import-external.page.noentity": "An entity type must be selected in order to use this page. Select it using the 'Import metadata from an external source' button in 'MyDspace' page.",
 
-  "submission.import-external.back-to-my-dspace": "Back to MyDSpace",
+  "submission.import-external.back-to-my-dspace": "Back to MyDIAL.num",
 
   "submission.import-external.search.placeholder": "Search the external source",
 
@@ -7521,7 +7551,7 @@
 
   "thumbnail.person.placeholder": "No Profile Picture Available",
 
-  "title": "DSpace Cris",
+  "title": "DIAL.num",
 
 
 

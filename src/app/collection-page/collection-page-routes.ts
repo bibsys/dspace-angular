@@ -105,6 +105,8 @@ export const ROUTES: Route[] = [
       },
     ],
     data: {
+      // The collection page reads the resolved collection only once: re-create it when going to another collection
+      reloadOnParamChange: true,
       menu: {
         public: [{
           id: 'statistics_collection_:id',
