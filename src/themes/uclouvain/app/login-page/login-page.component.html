@@ -1,0 +1,14 @@
+<div class="container w-100 h-100">
+  <div class="text-center mt-5 row justify-content-center">
+    <div *ngIf="isPlatformBrowser else loading" data-test="login">
+      <!-- The site name instead of the DSpace logo -->
+      <p class="login-logo">DIAL.num</p>
+      <h1 class="h3 mb-0 font-weight-normal">{{"login.form.header" | translate}}</h1>
+      <ds-log-in [isStandalonePage]="true"></ds-log-in>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <ds-loading [showMessage]="false" data-test="loading"></ds-loading>
+</ng-template>

@@ -10,6 +10,7 @@ import {
 import {
   NoPreloading,
   provideRouter,
+  RouteReuseStrategy,
   withEnabledBlockingInitialNavigation,
   withInMemoryScrolling,
   withPreloading,
@@ -61,6 +62,7 @@ import {
   models,
   provideCore,
 } from './core/provide-core';
+import { ReloadOnParamChangeRouteReuseStrategy } from './core/reload-on-param-change-route-reuse.strategy';
 import { ClientCookieService } from './core/services/client-cookie.service';
 import { ListableModule } from './core/shared/listable.module';
 import { XsrfInterceptor } from './core/xsrf/xsrf.interceptor';
@@ -110,6 +112,8 @@ export const commonAppConfig: ApplicationConfig = {
       withEnabledBlockingInitialNavigation(),
       withPreloading(NoPreloading),
     ),
+    // Re-create the routes flagged with "reloadOnParamChange" when their params change
+    { provide: RouteReuseStrategy, useClass: ReloadOnParamChangeRouteReuseStrategy },
     {
       provide: APP_BASE_HREF,
       useFactory: getBaseHref,

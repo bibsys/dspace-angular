@@ -6,6 +6,7 @@ import { authenticatedGuard } from '../core/auth/authenticated.guard';
 import { collectionBreadcrumbResolver } from '../core/breadcrumbs/collection-breadcrumb.resolver';
 import { communityBreadcrumbResolver } from '../core/breadcrumbs/community-breadcrumb.resolver';
 import { i18nBreadcrumbResolver } from '../core/breadcrumbs/i18n-breadcrumb.resolver';
+import { RELOAD_ON_PARAM_CHANGE } from '../core/reload-on-param-change-route-reuse.strategy';
 import { editCollectionResolver } from '../core/shared/resolvers/edit-collection.resolver';
 import { ComcolBrowseByComponent } from '../shared/comcol/sections/comcol-browse-by/comcol-browse-by.component';
 import { ComcolSearchSectionComponent } from '../shared/comcol/sections/comcol-search-section/comcol-search-section.component';
@@ -105,6 +106,8 @@ export const ROUTES: Route[] = [
       },
     ],
     data: {
+      // The collection page reads the resolved collection only once: re-create it when going to another collection
+      [RELOAD_ON_PARAM_CHANGE]: true,
       menu: {
         public: [{
           id: 'statistics_collection_:id',

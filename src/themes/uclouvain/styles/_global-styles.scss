@@ -3,6 +3,10 @@
 // imports the base global style
 @import '../../../styles/_global-styles.scss';
 
+html {
+    font-size: 15px;
+}
+
 .facet-filter, .setting-option {
   background-color: var(--bs-light);
   border-radius: var(--bs-border-radius);
@@ -26,3 +30,30 @@ ds-metric-donuts a {
   background-size: contain;
 }
 
+// Page scrollbar: thin, in the brand color
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--uclouvain-brand-color);
+  border: 1px solid white;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--uclouvain-brand-color-dark);
+}
+
+// Firefox doesn't support ::-webkit-scrollbar (only applied there: in Chrome these properties would override the rules above)
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--uclouvain-brand-color) transparent;
+  }
+}

@@ -1,0 +1,34 @@
+<div class="background-image-container mt-ncs">
+  <div class="container">
+    <div class="jumbotron jumbotron-fluid">
+      <ds-text-section *ngIf="hasHomeNewsMetadata; else dsDefaultHomeNews" [sectionId]="'site'" [textRowSection]="homeNewsSection"
+                       [site]="(site$ | async)"></ds-text-section>
+    </div>
+  </div>
+  <picture class="background-image">
+    <img alt="" [src]="'assets/uclouvain/images/banner.webp'"/>
+  </picture>
+  <!-- Fades hiding the left / right ends of the picture (below the green tint) -->
+  <div class="edge-fade edge-fade-left" aria-hidden="true"></div>
+  <div class="edge-fade edge-fade-right" aria-hidden="true"></div>
+  <div class="banner-tint" aria-hidden="true"></div>
+</div>
+
+<section class="container home-info py-5">
+  <h2 class="text-center pb-3">{{ 'home-info.what-is' | translate }}</h2>
+  <p class="lead text-center mx-auto">{{ 'home-info.project-description' | translate }}</p>
+</section>
+
+<ds-home-collections></ds-home-collections>
+
+<ng-template #dsDefaultHomeNews>
+  <div class="main-head text-center">
+    <h1 class="display-3">DIAL.num</h1>
+    <p class="second-title">{{ 'home-news.second-title' | translate }}</p>
+  </div>
+  <div class="hero-search">
+    <ds-search-form [inPlaceSearch]="false"
+                    [searchPlaceholder]="'search.search-form.placeholder' | translate"
+                    [showScopeSelector]="false"></ds-search-form>
+  </div>
+</ng-template>
