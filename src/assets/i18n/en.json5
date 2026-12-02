@@ -7163,9 +7163,17 @@
 
   "submission.sections.submit.progressbar.describe.publication": "Publication basic information",
 
+  "submission.sections.submit.progressbar.describe.publication_additional": "Additional links",
+
+  "submission.sections.submit.progressbar.describe.publication_authors": "Authors",
+
   "submission.sections.submit.progressbar.describe.publication_bibliographic_details": "Publication bibliographic details",
 
   "submission.sections.submit.progressbar.describe.publication_indexing": "Publication indexing",
+
+  "submission.sections.submit.progressbar.describe.publication_licence": "License",
+
+  "submission.sections.submit.progressbar.describe.publication_lom": "Educational level",
 
   "submission.sections.submit.progressbar.describe.publication_references": "Publication references",
 
@@ -9326,6 +9334,8 @@
 
   "item.page.heading.files": "Files",
 
+  "item.page.heading.additional-link": "Additional links",
+
   "item.page.heading.details": "Details",
 
   "item.page.details.label.date-issued": "Year",
@@ -9345,6 +9355,9 @@
   "item.page.details.label.audience.learner": "Learner",
 
   "item-export.form.btn.close": "Close",
+
+  // ----- FILE SECTION -------
+  "file.section.no-file.message": "No attached file found for this publication.",
 
   // --- LANGUAGES ---
   "languages.iso-639-2.nld": "Dutch",
