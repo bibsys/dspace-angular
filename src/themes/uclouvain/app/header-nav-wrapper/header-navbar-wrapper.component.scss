@@ -1,0 +1,8 @@
+:host {
+  position: relative;
+  font-family: var(--uclouvain-system-font);
+
+  div#header-navbar-wrapper {
+    border-bottom: var(--ds-header-navbar-border-bottom-width) var(--ds-header-navbar-border-bottom-color) solid;
+  }
+}

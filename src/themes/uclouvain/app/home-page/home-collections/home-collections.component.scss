@@ -1,0 +1,185 @@
+// Grid of collection tiles: picture cropped to the same ratio, title over it (description shown on hover)
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.collection-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--bs-border-radius);
+  background-color: var(--uclouvain-brand-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  color: var(--bs-white);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--bs-white);
+    text-decoration: none;
+
+    .collection-tile-image {
+      transform: scale(1.05);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--uclouvain-brand-color);
+    outline-offset: 3px;
+  }
+}
+
+.collection-tile-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.collection-tile-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+// Caption over the whole tile: an empty space (::before) pushes the panel (title + description) to the bottom.
+// On hover, the space shrinks while the panel grows: the title slides to the top of the tile and the
+// description appears below it. Animating flex-grow works whatever the height of the title.
+.collection-tile-caption {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+
+  &::before {
+    content: '';
+    flex: 1 1 0;
+    transition: flex-grow 0.4s ease;
+  }
+}
+
+.collection-tile-panel {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  transition: flex-grow 0.4s ease;
+
+  // Same background as the title before (brand color, slightly transparent)
+  &::after {
+    background: var(--uclouvain-brand-color-dark);
+    opacity: 0.85;
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    z-index: -1;
+  }
+}
+
+.collection-tile-title {
+  flex: none;
+  padding: 1rem 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.collection-tile-description {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 1.25rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+// The only limit on the description length: number of lines shown on the tile.
+// Keep it within what fits in the narrowest tile (4:3 ratio, 300px), otherwise the text is cut without "…".
+.collection-tile-description-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+// "-> Read more" below the description: never shrinks, so it is not cut when the description is long.
+// Collapsed (no height) until hover, so that it does not add an empty band below the title.
+.collection-tile-read-more {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.15s ease, max-height 0.4s ease, padding 0.4s ease;
+
+  i {
+    font-size: 0.8em;
+    transition: transform 0.2s ease;
+  }
+}
+
+.collection-tile:hover,
+.collection-tile:focus-visible {
+  .collection-tile-caption.has-description {
+    &::before {
+      flex-grow: 0;
+    }
+
+    .collection-tile-panel {
+      flex-grow: 1;
+    }
+
+    .collection-tile-description {
+      opacity: 1;
+      // The text appears once the panel has (almost) reached the top
+      transition: opacity 0.3s ease 0.2s;
+    }
+
+    .collection-tile-read-more {
+      max-height: 3rem;
+      padding: 0.5rem 1.25rem 1rem;
+      opacity: 1;
+      transition: opacity 0.3s ease 0.2s, max-height 0.4s ease, padding 0.4s ease;
+
+      i {
+        transform: translateX(0.2rem);
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-tile-image,
+  .collection-tile-caption::before,
+  .collection-tile-panel,
+  .collection-tile-description,
+  .collection-tile-read-more,
+  .collection-tile-read-more i,
+  .collection-tile:hover .collection-tile-description,
+  .collection-tile:focus-visible .collection-tile-description,
+  .collection-tile:hover .collection-tile-read-more,
+  .collection-tile:focus-visible .collection-tile-read-more {
+    transition: none;
+  }
+}
