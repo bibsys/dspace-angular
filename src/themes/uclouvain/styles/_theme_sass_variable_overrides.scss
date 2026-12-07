@@ -10,6 +10,23 @@
 
 $font-family-sans-serif: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, Liberation Sans, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", Segoe UI Symbol, "Noto Color Emoji";
 
+
+$color-palette: (
+        turquoise: (
+                level1: #EEF6F7,
+                level2: #CEE6E8,
+                level3: #AFD6D9,
+                level4: #90C6CB,
+                level5: #71B6BC,
+                level6: #52A6AD,
+                level7: #41848A,
+                level8: #346A6F,
+                level9: #264C50,
+                level10: #172E31,
+                level11: #081111,
+        )
+);
+
 $navbar-dark-color: #ffffff;
 
 /* Reassign color vars to semantic color scheme */
@@ -20,8 +37,10 @@ $yellow: #f29400 !default;
 $red: #b50030 !default;
 $dark: #1b161a !default;
 $purple: #52489C !default;
-$dark-turquoise: #4A5959 !default;
-$custom-turquoise: #5F7272 !default;
+$dark-turquoise: map-get(map-get($color-palette, turquoise), level7) !default;
+$darker-turquoise: map-get(map-get($color-palette, turquoise), level9) !default;
+$custom-turquoise: #52a5ad !default;
+$custom-gray: #84858B !default;
 
 $gray-800: #343a40 !default;
 $gray-700: #495057 !default;
@@ -35,13 +54,13 @@ $table-hover-bg: $gray-400 !default;   // Bootstrap $gray-400
 
 $yiq-contrasted-threshold:  170 !default;
 
-$primary: $dark-turquoise;
-$secondary: $custom-turquoise;
+$primary: $gray-700;
+$secondary: $custom-gray;
 $info: $blue;
 
 $theme-colors: (
   primary: $primary,
-  secondary: $custom-turquoise,
+  secondary: $secondary,
   success: $green,
   info: $blue,
   warning: $yellow,

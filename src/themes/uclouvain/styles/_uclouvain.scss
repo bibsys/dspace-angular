@@ -1,3 +1,7 @@
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/mixins";
+
 html {
   font-size: 15px;
 }
@@ -59,4 +63,21 @@ ul.list-inline-with-divider {
 
 .text-all-small-caps {
   font-variant: all-small-caps;
+}
+
+.btn-primary {
+  // Keep white text and darken states progressively
+  color: #ffffff;
+  background-color: $darker-turquoise;
+  border-color: $darker-turquoise;
+  &:hover {
+    color: #ffffff;
+    background-color: darken($darker-turquoise, 7.5%);
+    border-color: darken($darker-turquoise, 10%);
+  }
+  &:active, &.active {
+    color: #ffffff;
+    background-color: darken($darker-turquoise, 10%);
+    border-color: darken($darker-turquoise, 12.5%);
+  }
 }
