@@ -20,6 +20,8 @@ import { AdditionalUriSectionComponent } from '../../../item-page/simple/field-c
 import { ItemPageAbstractCustomFieldComponent } from '../../../item-page/simple/field-components/specific-field/abstract/item-page-abstract-field.component';
 import { ItemPageAuthorListElementComponent } from '../../../item-page/simple/field-components/specific-field/metadata-list/fields/author/item-page-author-list-element.component';
 import { ItemPageMetadataListComponent } from '../../../item-page/simple/field-components/specific-field/metadata-list/item-page-metadata-list.component';
+import { ItemPageTitleAlternativeFieldComponent } from '../../../item-page/simple/field-components/specific-field/title-alternative/item-page-title-alternative-field.component';
+import { ItemPageCollectionNameFieldComponent } from '../../../item-page/simple/field-components/specific-field/collection-name/item-page-collection-name-field.component';
 import { AuthorFormatDisplayComponent } from '../specific-field/author-format-display.component';
 import { getListableMetadataBlockComponent } from './listable-metadata-block.decorator';
 import {PageDetailSectionComponent} from "../../../shared/page-detail-section.component";
@@ -45,6 +47,8 @@ import { CreativeCommonsLicenseComponent } from '../../../shared/cc-license/crea
     ItemPageMetadataListComponent,
     ItemPageAbstractCustomFieldComponent,
     ItemPageAuthorListElementComponent,
+    ItemPageTitleAlternativeFieldComponent,
+    ItemPageCollectionNameFieldComponent,
     NgComponentOutlet,
     PageDetailSectionComponent,
     AdditionalUriSectionComponent,

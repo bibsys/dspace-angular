@@ -22,9 +22,17 @@
         </ds-page-detail-section>
         <ds-page-detail-section [label]="'item.page.heading.details' | translate" [class]="'mb-5'">
           <dl>
+            <ng-container *ngIf="object.hasMetadata('dc.title.alternative')">
+              <dt>{{ "item.page.details.label.title-alternative" | translate }}</dt>
+              <dd><ds-item-page-title-alternative-field [item]="object"/></dd>
+            </ng-container>
             <ng-container *ngIf="object.hasMetadata('dc.contributor.author')">
               <dt>{{ "item.page.author" | translate }}</dt>
               <dd><ds-item-page-author-list-element [item]="object"/></dd>
+            </ng-container>
+            <ng-container *ngIf="object.hasMetadata('publication.collection.name')">
+              <dt>{{ "item.page.details.label.collection-name" | translate }}</dt>
+              <dd><ds-item-page-collection-name-field [item]="object"/></dd>
             </ng-container>
             <ng-container *ngIf="object.hasMetadata('dc.description.abstract')">
               <dt>{{ "item.page.abstract" | translate }}</dt>

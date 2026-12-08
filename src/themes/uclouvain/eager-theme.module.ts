@@ -17,6 +17,15 @@ import {
   IdentifierISBNMetadataBlockComponent
 } from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/identifier-isbn-metadata-block.component";
 import {
+  IdentifierISSNMetadataBlockComponent
+} from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/identifier-issn-metadata-block.component";
+import {
+  IdentifierOtherMetadataBlockComponent
+} from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/identifier-other-metadata-block.component";
+import {
+  IdentifierISMNMetadataBlockComponent
+} from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/identifier-ismn-metadata-block.component";
+import {
   KeywordsMetadataBlockComponent
 } from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/keywords-metadata-block.component";
 import {
@@ -26,8 +35,14 @@ import {
   YearMetadataBlockComponent
 } from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/year-metadata-block.component";
 import {
-  AudienceMetadataBlockComponent
-} from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/audience-metadata-block.component";
+  FormatMetadataBlockComponent
+} from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/format-metadata-block.component";
+import {
+  PublisherMetadataBlockComponent
+} from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/publisher-metadata-block.component";
+import {
+  TypicalAgeRangeMetadataBlockComponent
+} from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/typical-age-range-metadata-block.component";
 import {
   DsDynamicAdditionalLinksComponent
 } from "./app/shared/form/builder/models/additional-links/dynamic-additional-links.component";
@@ -42,10 +57,15 @@ const METADATA_BLOCK_COMPONENTS = [
   DocumentTypeMetadataBlockComponent,
   IdentifierHandleMetadataBlockComponent,
   IdentifierISBNMetadataBlockComponent,
+  IdentifierISSNMetadataBlockComponent,
+  IdentifierOtherMetadataBlockComponent,
+  IdentifierISMNMetadataBlockComponent,
   KeywordsMetadataBlockComponent,
   LanguageStatusMetadataBlockComponent,
   YearMetadataBlockComponent,
-  AudienceMetadataBlockComponent,
+  FormatMetadataBlockComponent,
+  PublisherMetadataBlockComponent,
+  TypicalAgeRangeMetadataBlockComponent,
 ]
 
 const DECLARATIONS = [

@@ -9340,7 +9340,19 @@
 
   "item.page.heading.details": "Details",
 
+  "item.page.details.label.title-alternative": "Alternative title",
+
   "item.page.details.label.date-issued": "Year",
+
+  "item.page.details.label.format": "Format",
+
+  "item.page.details.label.publisher": "Publisher",
+
+  "item.page.details.label.typical-age-range": "Educational level",
+
+  "item.page.details.label.identifier-other": "Other identifier",
+
+  "item.page.details.label.collection-name": "Collection",
 
   "item.page.details.label.subjects": "Keywords",
 
@@ -9348,11 +9360,7 @@
 
   "item.page.details.label.language": "Language",
 
-  "item.page.details.label.audience": "Audience",
-
-  "item.page.details.label.audience.teacher": "Teacher",
-
-  "item.page.details.label.audience.learner": "Learner",
+  "item.page.details.label.licence": "License",
 
   "item-export.form.btn.close": "Close",
 
