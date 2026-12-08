@@ -26,25 +26,25 @@
               <dt>{{ "item.page.author" | translate }}</dt>
               <dd><ds-item-page-author-list-element [item]="object"/></dd>
             </ng-container>
-            <ng-container *ngIf="object.hasMetadata('dc.contributor.advisor')">
-              <dt>{{ "item.page.advisor" | translate }}</dt>
-              <dd>
-                <ng-container *ngFor="let advisor of object.allMetadata(['dc.contributor.advisor']); let last=last;">
-                  <ds-metadata-link-view [item]="object" [metadata]="advisor" [metadataName]="'dc.contributor.advisor'"></ds-metadata-link-view>
-                  <span *ngIf="!last"> ; </span>
-                </ng-container>
-              </dd>
-            </ng-container>
             <ng-container *ngIf="object.hasMetadata('dc.description.abstract')">
               <dt>{{ "item.page.abstract" | translate }}</dt>
               <dd><ds-item-page-abstract-custom-field [item]="object"/></dd>
             </ng-container>
-            <ng-container *ngIf="object.hasMetadata('oairecerif.affiliation.orgunitDepartment')">
-              <dt>{{ "item.page.affiliation" | translate }}</dt>
-              <dd><ds-item-page-metadata-list [item]="object" [metadataField]="'oairecerif.affiliation.orgunitDepartment'" [truncateMinSpace]="6"/></dd>
-            </ng-container>
           </dl>
         </ds-page-detail-section>
+        <div *ngIf="object.hasMetadata('dc.rights.uri')"
+             class="d-flex align-items-center bg-light p-3 mb-5"
+             style="border-left: 4px solid var(--ds-main-theme-color)">
+          <span class="flex-grow-1 mr-3">
+            {{ 'item.page.details.license.message' | translate }}
+            <a [href]="object.firstMetadataValue('dc.rights.uri')" target="_blank" rel="noopener noreferrer">
+              {{ 'item.page.cc.license.title' | translate }} {{ object.firstMetadataValue('dc.rights') }}
+            </a>
+          </span>
+          <a [href]="object.firstMetadataValue('dc.rights.uri')" target="_blank" rel="noopener noreferrer">
+            <ds-cc-license [licenseUri]="object.firstMetadataValue('dc.rights.uri')" [height]="31"></ds-cc-license>
+          </a>
+        </div>
         <!--<ds-page-detail-section [label]="'item.page.heading.metrics' | translate" [class]="'mb-5'">
           <ds-metric-donuts-row [item]="object" />
         </ds-page-detail-section>-->

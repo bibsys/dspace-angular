@@ -8905,7 +8905,7 @@
 
   "search.filters.filter.notifyEndorsement.label": "Search Notify Endorsement",
 
-  "item.page.cc.license.title": "Creative Commons license",
+  "item.page.cc.license.title": "Creative Commons License",
 
   "item.page.cc.license.disclaimer": "Except where otherwised noted, this item's license is described as",
 
@@ -9336,6 +9336,8 @@
 
   "item.page.heading.additional-link": "Additional links",
 
+  "item.page.details.license.message": "This item is licensed under a",
+
   "item.page.heading.details": "Details",
 
   "item.page.details.label.date-issued": "Year",
@@ -9345,8 +9347,6 @@
   "item.page.details.label.document-type": "Publication type",
 
   "item.page.details.label.language": "Language",
-
-  "item.page.details.label.licence": "License",
 
   "item.page.details.label.audience": "Audience",
 
