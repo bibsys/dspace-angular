@@ -3547,7 +3547,7 @@
 
   "item.edit.license.question.commercial": "1. Do you allow commercial use of your work?",
   "item.edit.license.question.modifications": "2. Do you allow modifications of your work?",
-  "item.edit.license.question.rights": "3. Do you wish to waive all your rights (Public Domain)?",
+  "item.edit.license.question.rights": "3. Do you want to be credited when your work is reused?",
 
   "item.edit.license.option.yes": "Yes",
   "item.edit.license.option.no": "No",

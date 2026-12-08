@@ -1,0 +1,12 @@
+<div class="d-flex align-items-center">
+    <div class="flex-grow-1">
+        <i class="far fa-user-circle pr-1"></i>
+        <span *ngIf="chip.hasMetadata('dc.contributor.author')" class="author-name mr-2">
+            {{ chip.getMetadataValue('dc.contributor.author') }}
+        </span>
+        <span *ngIf="chip.hasMetadata('authors.email.official')" class="author-role mr-2">
+            ({{ chip.getMetadataValue('authors.email.official') }})
+        </span>
+    </div>
+    <i *ngIf="chip.hasMetadata('authors.email.official')" class="fas fa-at ml-3"></i>
+</div>

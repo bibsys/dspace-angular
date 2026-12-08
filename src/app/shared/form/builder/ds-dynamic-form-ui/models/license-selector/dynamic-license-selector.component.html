@@ -2,7 +2,7 @@
   <div class="row no-gutters">
 
     <!-- QUESTIONS -->
-    <div class="col-12 col-md-7 px-3">
+    <div class="col-12 col-md-5 px-3">
 
       <!-- QUESTION 1: COMMERCIAL -->
       <div class="license-question">
@@ -36,11 +36,11 @@
         <p class="license-question-title">{{ 'item.edit.license.question.rights' | translate }}</p>
         <div class="btn-segment" role="group">
           <button type="button" [disabled]="!(commercial === LicenseChoice.Yes && modification === LicenseChoice.Yes)"
-                  [class.selected]="rights === LicenseChoice.Yes" [attr.aria-pressed]="rights === LicenseChoice.Yes"
-                  (click)="selectRights(LicenseChoice.Yes)">{{ 'item.edit.license.option.yes-cc0' | translate }}</button>
-          <button type="button" [disabled]="!(commercial === LicenseChoice.Yes && modification === LicenseChoice.Yes)"
                   [class.selected]="rights === LicenseChoice.No" [attr.aria-pressed]="rights === LicenseChoice.No"
-                  (click)="selectRights(LicenseChoice.No)">{{ 'item.edit.license.option.no-cc-by' | translate }}</button>
+                  (click)="selectRights(LicenseChoice.No)">{{ 'item.edit.license.option.yes' | translate }}</button>
+          <button type="button" [disabled]="!(commercial === LicenseChoice.Yes && modification === LicenseChoice.Yes)"
+                  [class.selected]="rights === LicenseChoice.Yes" [attr.aria-pressed]="rights === LicenseChoice.Yes"
+                  (click)="selectRights(LicenseChoice.Yes)">{{ 'item.edit.license.option.no' | translate }}</button>
         </div>
         <p class="license-hint" *ngIf="commercial && modification && !(commercial === LicenseChoice.Yes && modification === LicenseChoice.Yes)">
           {{ 'item.edit.license.hint.rights.unavailable' | translate }}
@@ -50,7 +50,7 @@
     </div>
 
     <!-- SELECTED LICENSE SUMMARY -->
-    <div class="col-12 col-md-5 license-summary p-3" aria-live="polite">
+    <div class="col-12 col-md-7 license-summary p-3" aria-live="polite">
       <p class="license-summary-heading">{{ 'submission.sections.ccLicense.link' | translate }}</p>
 
       <ng-container *ngIf="selectedLicense; else noLicense">
