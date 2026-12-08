@@ -1,19 +1,13 @@
 <div *ngIf="isNotEmpty(authorsToDisplay)">
-  <ul class="pl-4 mb-0">
+  <ul class="fa-ul ml-5">
     <ng-container *ngFor="let author of authorsToDisplay">
-      <li class="mb-1" *ngIf="author.displayed | async">
-        <div class="d-flex author-line">
-          <div class="author-data">
-            <ds-item-link-view [metadataValue]="author.mv" *ngIf="isNotEmpty(author.mv)"/>
-            <span class="author-institution text-secondary" *ngIf="author.institution">{{ author.institution }}</span>
-          </div>
-          <span *ngIf="isNotEmpty(author.role)" class="ml-auto text-secondary author-role">{{ getDisplayRole(author.role) }}</span>
-        </div>
+      <li *ngIf="author.displayed | async">
+        <span class="fa-li"><i class="far fa-user-circle"></i></span>
+        <a *ngIf="searchEnabled" [routerLink]="searchLink" [queryParams]="buildQueryParam(author.mv)">{{ author.mv.value }}</a>
+        <span *ngIf="!searchEnabled">{{ author.mv.value }}</span>
       </li>
     </ng-container>
-    <li *ngIf="hasEtal" class="mb-1">
-      et. al.
-    </li>
+    <li *ngIf="hasEtal" class="mb-1">et. al.</li>
   </ul>
   <ng-container *ngIf="canExpand">
     <a *ngIf="!(displayAll | async)" (click)="expandView()">

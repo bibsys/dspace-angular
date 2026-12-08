@@ -1,4 +1,4 @@
-import { NgIf } from '@angular/common';
+import { AsyncPipe, NgForOf, NgIf } from '@angular/common';
 import { Component } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Context } from '../../../../../../../app/core/shared/context.model';
@@ -9,14 +9,23 @@ import { AbstractMetadataBlockComponent } from './abstract-metadata-block.compon
 @listableMetadataBlockComponent('*', ViewMode.StandalonePage, Context.Any, '*', 10)
 @Component({
   template: `
-      <ng-container *ngIf="item.hasMetadata('dc.type')">
+      <ng-container *ngIf="item.hasMetadata(mdField)">
           <dt>{{ 'item.page.details.label.document-type' | translate }}</dt>
           <dd>
-              <span class="main-type">{{ item.firstMetadataValue("dc.type") }}</span>
+              <div *ngFor="let mdValue of item.allMetadataValues(mdField)" class="ml-2">
+                  <i class="fas fa-arrow-turn-up fa-rotate-90 mr-2"></i>{{ vocabularyTranslate(mdValue) | async }}
+              </div>
           </dd>
       </ng-container>
   `,
   standalone: true,
-  imports: [NgIf, TranslateModule]
+  imports: [NgIf, TranslateModule, AsyncPipe, NgForOf]
 })
-export class DocumentTypeMetadataBlockComponent extends AbstractMetadataBlockComponent {}
+export class DocumentTypeMetadataBlockComponent extends AbstractMetadataBlockComponent {
+
+  protected mdField: string = "dc.type";
+
+  protected getMetadataField(): string {
+    return this.mdField;
+  }
+}

@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from "@angular/core";
+import { Params, RouterLink } from '@angular/router';
 import { Item } from "src/app/core/shared/item.model";
 import { MetadataValue } from "src/app/core/shared/metadata.models";
 import { isEmpty, isNotEmpty } from "src/app/shared/empty.util";
@@ -10,6 +11,9 @@ import { TranslateModule } from "@ngx-translate/core";
 import { BehaviorSubject, map, Observable, of, switchMap } from "rxjs";
 import { VocabularyService } from "src/app/core/submission/vocabularies/vocabulary.service";
 import { VocabularyEntry } from "src/app/core/submission/vocabularies/models/vocabulary-entry.model";
+import { Collection } from '../../../../../../../../../../app/core/shared/collection.model';
+import { SearchService } from '../../../../../../../../../../app/core/shared/search/search.service';
+import { addOperatorToFilterValue } from '../../../../../../../../../../app/shared/search/search.utils';
 import { VarDirective } from '../../../../../../../../../../app/shared/utils/var.directive';
 
 /**
@@ -35,6 +39,7 @@ import { VarDirective } from '../../../../../../../../../../app/shared/utils/var
     NgFor,
     AsyncPipe,
     VarDirective,
+    RouterLink,
   ],
 })
 export class ItemPageAuthorListElementComponent implements OnInit {
@@ -42,21 +47,26 @@ export class ItemPageAuthorListElementComponent implements OnInit {
   @Input() item: Item;
   @Input() metadataField = 'dc.contributor.author';
   @Input() displayLimit = 5;
+  @Input() searchEnabled = false;
+  @Input() searchTerm: string = 'author';
 
   protected displayAll: BehaviorSubject<boolean> = new BehaviorSubject(false);
   protected authorsToDisplay: AuthorListElement[] = [];
   protected canExpand = false;
   protected hasEtal = false;
   protected roleEntries: VocabularyEntry[];
+  protected searchLink: string;
 
   protected readonly CO_LAST_AUTHOR_ROLE = 'co_last_author';
   protected readonly UCLOUVAIN_INSTITUTION = 'uclouvain';
 
   constructor(
     protected vocabularyService: VocabularyService,
+    protected searchService: SearchService
   ) {}
 
   ngOnInit(): void {
+    this.searchLink = this.searchService.getSearchLink();
     this.hasEtal = this.item.firstMetadataValue('dc.contributor.etal') === 'true';
     let authorsMvs = this.item.allMetadata(this.metadataField);
 
@@ -84,6 +94,13 @@ export class ItemPageAuthorListElementComponent implements OnInit {
           }
         });
     }
+  }
+
+  protected buildQueryParam(metadata: MetadataValue): Params {
+    const filterValue = metadata.authority && !metadata.isVirtual
+      ? addOperatorToFilterValue(metadata.authority, 'authority')
+      : addOperatorToFilterValue(metadata.value, 'equals');
+    return { ['f.' + this.searchTerm]: filterValue };
   }
 
   /** Checks if an author has the right role to be considered 'co-last author'. */

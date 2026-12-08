@@ -14,6 +14,19 @@
   <article class="row">
     <div class="col-9 p-0">
       <div class="mr-4">
+
+          <div *ngIf="object.hasMetadata('dc.rights.uri')" class="d-flex align-items-center bg-light p-3 mb-5" style="border-left: 4px solid var(--ds-main-theme-color)">
+            <span class="flex-grow-1 mr-3">
+              {{ 'item.page.details.license.message' | translate }}
+              <a [href]="object.firstMetadataValue('dc.rights.uri')" target="_blank" rel="noopener noreferrer">
+                {{ 'item.page.cc.license.title' | translate }} {{ object.firstMetadataValue('dc.rights') }}
+              </a>
+          </span>
+              <a [href]="object.firstMetadataValue('dc.rights.uri')" target="_blank" rel="noopener noreferrer">
+                  <ds-cc-license [licenseUri]="object.firstMetadataValue('dc.rights.uri')" [height]="31"></ds-cc-license>
+              </a>
+          </div>
+
         <ds-page-detail-section [label]="'item.page.heading.files' | translate" [class]="'mb-5'">
           <ds-item-page-file-section [item]="object"></ds-item-page-file-section>
         </ds-page-detail-section>
@@ -22,9 +35,17 @@
         </ds-page-detail-section>
         <ds-page-detail-section [label]="'item.page.heading.details' | translate" [class]="'mb-5'">
           <dl>
+            <ng-container *ngIf="object.hasMetadata('dc.title.alternative')">
+              <dt>{{ "item.page.details.label.title-alternative" | translate }}</dt>
+              <dd><ds-item-page-title-alternative-field [item]="object"/></dd>
+            </ng-container>
             <ng-container *ngIf="object.hasMetadata('dc.contributor.author')">
               <dt>{{ "item.page.author" | translate }}</dt>
-              <dd><ds-item-page-author-list-element [item]="object"/></dd>
+              <dd><ds-item-page-author-list-element [item]="object" [searchEnabled]="true" [searchTerm]="'author'"/></dd>
+            </ng-container>
+            <ng-container *ngIf="object.hasMetadata('publication.collection.name')">
+              <dt>{{ "item.page.details.label.collection-name" | translate }}</dt>
+              <dd><ds-item-page-collection-name-field [item]="object" [searchEnabled]="true" [searchTerm]="'collectionName'"/></dd>
             </ng-container>
             <ng-container *ngIf="object.hasMetadata('dc.description.abstract')">
               <dt>{{ "item.page.abstract" | translate }}</dt>
@@ -32,19 +53,6 @@
             </ng-container>
           </dl>
         </ds-page-detail-section>
-        <div *ngIf="object.hasMetadata('dc.rights.uri')"
-             class="d-flex align-items-center bg-light p-3 mb-5"
-             style="border-left: 4px solid var(--ds-main-theme-color)">
-          <span class="flex-grow-1 mr-3">
-            {{ 'item.page.details.license.message' | translate }}
-            <a [href]="object.firstMetadataValue('dc.rights.uri')" target="_blank" rel="noopener noreferrer">
-              {{ 'item.page.cc.license.title' | translate }} {{ object.firstMetadataValue('dc.rights') }}
-            </a>
-          </span>
-          <a [href]="object.firstMetadataValue('dc.rights.uri')" target="_blank" rel="noopener noreferrer">
-            <ds-cc-license [licenseUri]="object.firstMetadataValue('dc.rights.uri')" [height]="31"></ds-cc-license>
-          </a>
-        </div>
         <!--<ds-page-detail-section [label]="'item.page.heading.metrics' | translate" [class]="'mb-5'">
           <ds-metric-donuts-row [item]="object" />
         </ds-page-detail-section>-->

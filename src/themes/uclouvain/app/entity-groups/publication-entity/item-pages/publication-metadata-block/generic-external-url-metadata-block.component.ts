@@ -17,6 +17,7 @@ import { AbstractMetadataBlockComponent } from './abstract-metadata-block.compon
       </ng-container>
   `,
   styles: [`
+      a { overflow-wrap: break-word;}  
       a[target="_blank"]::after {
           content: "\\f08e";
           font-family: var(--fa-style-family, "Font Awesome 6 Free");

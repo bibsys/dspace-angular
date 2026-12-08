@@ -16,7 +16,7 @@ import { VocabularyTranslationService } from '../../../../core/vocabulary-transl
             <ng-container *ngIf='isNotEmpty(entityType)'> / </ng-container>{{ pubType | async }}
         </span>
     </ng-container>`,
-    styles: ['span {font-size: 0.8rem; line-height: 1.5; box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 0px 1px; background-color: #EEEEEE;}'],
+    styles: ['span {font-size: 0.8rem; line-height: 1.5; box-shadow: rgba(0, 0, 0, 0.1) 0px 0px 0px 1px; background-color: var(--bs-light);}'],
     standalone: true,
   imports: [
     NgIf,

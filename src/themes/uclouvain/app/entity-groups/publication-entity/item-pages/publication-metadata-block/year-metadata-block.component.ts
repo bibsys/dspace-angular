@@ -8,7 +8,7 @@ import { listableMetadataBlockComponent } from '../listable-metadata-block.decor
 import { AbstractMetadataBlockComponent } from './abstract-metadata-block.component';
 import {getItemPageRoute} from "../../../../../../../app/item-page/item-page-routing-paths";
 
-@listableMetadataBlockComponent('*', ViewMode.StandalonePage, Context.Any, '*', 12)
+@listableMetadataBlockComponent('*', ViewMode.StandalonePage, Context.Any, '*', 13)
 @Component({
   template: `
       <ng-container *ngIf="item.hasMetadata('dc.date.issued')">
