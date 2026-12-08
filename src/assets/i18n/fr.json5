@@ -3510,13 +3510,11 @@
 
   "item.edit.license.question.commercial": "1. Autorisez-vous une utilisation commerciale ?",
   "item.edit.license.question.modifications": "2. Autorisez-vous les modifications de votre œuvre ?",
-  "item.edit.license.question.rights": "3. Souhaitez-vous renoncer à tous vos droits (Domaine public) ?",
+  "item.edit.license.question.rights": "3. Souhaitez-vous que votre nom soit mentionné lorsque votre œuvre est réutilisée ?",
 
   "item.edit.license.option.yes": "Oui",
   "item.edit.license.option.no": "Non",
   "item.edit.license.option.share-alike": "Partage à l'identique",
-  "item.edit.license.option.yes-cc0": "Oui (CC0)",
-  "item.edit.license.option.no-cc-by": "Non (CC BY)",
 
   "item.edit.license.hint.commercial.yes": "Votre œuvre peut être utilisée à des fins commerciales.",
   "item.edit.license.hint.commercial.no": "Votre œuvre ne pourra pas être utilisée à des fins commerciales.",

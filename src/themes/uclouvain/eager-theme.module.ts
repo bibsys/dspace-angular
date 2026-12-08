@@ -5,6 +5,7 @@ import { HeaderComponent } from './app/header/header.component';
 import { HomeNewsComponent } from './app/home-page/home-news/home-news.component';
 import { NavbarComponent } from './app/navbar/navbar.component';
 import { FooterComponent } from './app/footer/footer.component';
+import { AuthorInlineLabeledGroupContentComponent } from './app/shared/form/builder/models/authors/authors-inline-labeled-group-content.component';
 import {LangSwitchComponent} from "./app/shared/lang-switch/lang-switch.component";
 import {
   DocumentTypeMetadataBlockComponent
@@ -59,6 +60,7 @@ const DECLARATIONS = [
   LangSwitchComponent,
   NavbarComponent,
   DsDynamicAdditionalLinksComponent,
+  AuthorInlineLabeledGroupContentComponent,
   ...METADATA_BLOCK_COMPONENTS,
 ];
 
