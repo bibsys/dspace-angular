@@ -23,6 +23,7 @@ import { ItemPageMetadataListComponent } from '../../../item-page/simple/field-c
 import { AuthorFormatDisplayComponent } from '../specific-field/author-format-display.component';
 import { getListableMetadataBlockComponent } from './listable-metadata-block.decorator';
 import {PageDetailSectionComponent} from "../../../shared/page-detail-section.component";
+import { CreativeCommonsLicenseComponent } from '../../../shared/cc-license/creative-commons-licence.component';
 
 @listableObjectComponent('Publication', ViewMode.StandalonePage, Context.Any, 'uclouvain')
 @Component({
@@ -47,6 +48,7 @@ import {PageDetailSectionComponent} from "../../../shared/page-detail-section.co
     NgComponentOutlet,
     PageDetailSectionComponent,
     AdditionalUriSectionComponent,
+    CreativeCommonsLicenseComponent,
   ],
 })
 export class PublicationPageComponent extends ItemComponent implements OnInit {

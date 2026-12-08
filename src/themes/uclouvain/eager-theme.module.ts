@@ -25,9 +25,6 @@ import {
   YearMetadataBlockComponent
 } from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/year-metadata-block.component";
 import {
-  LicenceMetadataBlockComponent
-} from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/licence-metadata-block.component";
-import {
   AudienceMetadataBlockComponent
 } from "./app/entity-groups/publication-entity/item-pages/publication-metadata-block/audience-metadata-block.component";
 import {
@@ -46,7 +43,6 @@ const METADATA_BLOCK_COMPONENTS = [
   IdentifierISBNMetadataBlockComponent,
   KeywordsMetadataBlockComponent,
   LanguageStatusMetadataBlockComponent,
-  LicenceMetadataBlockComponent,
   YearMetadataBlockComponent,
   AudienceMetadataBlockComponent,
 ]
