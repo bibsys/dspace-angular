@@ -8648,6 +8648,9 @@
   // "item.page.heading.additional-link": "Additional links"
   "item.page.heading.additional-link": "Liens additionnels",
 
+  // "item.page.details.license.message": "This item is licensed under a",
+  "item.page.details.license.message": "Cet item est mis à disposition sous une",
+
   // "item.page.heading.details": "Details",
   "item.page.heading.details": "Détails",
 
@@ -8662,9 +8665,6 @@
 
   // "item.page.details.label.language": "Language"
   "item.page.details.label.language": "Langue",
-
-  // "item.page.details.label.licence": "License"
-  "item.page.details.label.licence": "Licence",
 
   // "item.page.details.label.audience": "Audience"
   "item.page.details.label.audience": "Public cible",
