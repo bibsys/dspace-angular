@@ -1,7 +1,7 @@
-import { NgIf } from "@angular/common";
+import { AsyncPipe, NgIf } from "@angular/common";
 import { Component, Input, OnInit } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import {TranslateModule, TranslateService} from "@ngx-translate/core";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import { Context } from "src/app/core/shared/context.model";
 import { Item } from "src/app/core/shared/item.model";
 import { getItemPageRoute } from "src/app/item-page/item-page-routing-paths";
@@ -9,7 +9,7 @@ import { CollectionElementLinkType } from "src/app/shared/object-collection/coll
 import {
   ThemedBadgesComponent
 } from "../../../../../../../app/shared/object-collection/shared/badges/themed-badges.component";
-import {AuthorFormatDisplayComponent} from "../../specific-field/author-format-display.component";
+import { AuthorFormatDisplayComponent } from "../../specific-field/author-format-display.component";
 
 @Component({
   selector: 'ds-publication-search-result-list-element',
@@ -21,6 +21,7 @@ import {AuthorFormatDisplayComponent} from "../../specific-field/author-format-d
     RouterLink,
     AuthorFormatDisplayComponent,
     TranslateModule,
+    AsyncPipe
   ]
 })
 export class PublicationSearchResultListElementComponent implements OnInit {
@@ -32,6 +33,7 @@ export class PublicationSearchResultListElementComponent implements OnInit {
   protected dsoDate: string;
   protected itemTitle: string;
   protected itemPageRoute: string;
+  protected collectionName: string;
 
   constructor(
     protected translateService: TranslateService,
@@ -47,5 +49,6 @@ export class PublicationSearchResultListElementComponent implements OnInit {
 
     this.itemTitle = this.item.firstMetadataValue('dc.title') ?? this.translateService.instant('publication.list.element.title.placeholder');
     this.itemPageRoute = getItemPageRoute(this.item);
+    this.collectionName = this.item.firstMetadataValue('publication.collection.name');
   }
 }

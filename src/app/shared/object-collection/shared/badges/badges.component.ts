@@ -22,6 +22,7 @@ const MY_DSPACE_STATUS_CONTEXTS = [
   Context.MyDSpaceApproved,
   Context.MyDSpaceWaitingController,
   Context.MyDSpaceValidation,
+  Context.MyDSpaceWithdrawn,
 ];
 
 /**
@@ -48,6 +49,11 @@ export class BadgesComponent {
    * Whether or not to show the access status
    */
   @Input() showAccessStatus = false;
+
+  /**
+   * Whether or not to show the entity type of the object
+   */
+  @Input() displayType = true;
 
   /**
    * Returns whether or not this context is a MyDSpace status context

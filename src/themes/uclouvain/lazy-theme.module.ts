@@ -45,6 +45,10 @@ import {
 } from "./app/submission/sections/upload/file/section-upload-file.component";
 
 
+import { BadgesComponent } from './app/shared/object-collection/shared/badges/badges.component';
+import { MyDSpaceStatusBadgeComponent } from './app/shared/object-collection/shared/badges/my-dspace-status-badge/my-dspace-status-badge.component';
+import { SourceBadge } from './app/shared/object-collection/shared/badges/source-badge/source-badge.component';
+
 const DECLARATIONS = [
     LoginPageComponent,
     AdminSidebarComponent,
@@ -67,6 +71,9 @@ const DECLARATIONS = [
     ItemVersionsComponent,
     ItemListPreviewComponent,
     ItemPageTitleFieldComponent,
+    BadgesComponent,
+    MyDSpaceStatusBadgeComponent,
+    SourceBadge,
 ];
 
 /**
