@@ -7,6 +7,6 @@
   </span>
   <!-- URL -->
   <span class="font-italic text-muted text-truncate ml-2">
-    ({{ getValue(chip, 'dc.additional.uri') }})
+    ({{ getValue(chip, 'dc.additional.uri') | dsTruncate:['100']}})
   </span>
 </div>

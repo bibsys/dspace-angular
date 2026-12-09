@@ -5,6 +5,7 @@ import {
 } from "../../../../../../../../app/shared/form/builder/ds-dynamic-form-ui/models/relation-inline-labeled-group/dynamic-relation-inline-labeled-group.decorator";
 import {ChipsItem} from "../../../../../../../../app/shared/form/chips/models/chips-item.model";
 import {PLACEHOLDER_VALUE} from "../../../../../../../../app/core/shared/metadata.utils";
+import { TruncatePipe } from '../../../../../../../../app/shared/utils/truncate.pipe';
 
 
 @inlineLabeledGroupContentComponent('dc.additional.uri')
@@ -12,7 +13,7 @@ import {PLACEHOLDER_VALUE} from "../../../../../../../../app/core/shared/metadat
   selector: 'ds-dynamic-additional-links',
   templateUrl: './dynamic-additional-links.component.html',
   standalone: true,
-  imports: [TranslateModule, ],
+  imports: [TranslateModule, TruncatePipe,],
 })
 export class DsDynamicAdditionalLinksComponent {
 
