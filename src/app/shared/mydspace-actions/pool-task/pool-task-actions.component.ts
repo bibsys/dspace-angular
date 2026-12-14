@@ -37,6 +37,7 @@ import { getWorkflowItemViewRoute } from '../../../workflowitems-edit-page/workf
 import { BtnDisabledDirective } from '../../btn-disabled.directive';
 import { NotificationsService } from '../../notifications/notifications.service';
 import { MyDSpaceReloadableActionsComponent } from '../mydspace-reloadable-actions';
+import { getItemPageRoute } from '../../../item-page/item-page-routing-paths';
 
 /**
  * This component represents mydspace actions related to PoolTask object.
@@ -71,6 +72,8 @@ export class PoolTaskActionsComponent extends MyDSpaceReloadableActionsComponent
   public itemUuid: string;
 
   subs = [];
+
+  protected readonly  getItemPageRoute = getItemPageRoute;
 
   /**
    * Initialize instance variables

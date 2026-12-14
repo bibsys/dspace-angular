@@ -48,6 +48,7 @@ import {
 import { BadgesComponent } from './app/shared/object-collection/shared/badges/badges.component';
 import { MyDSpaceStatusBadgeComponent } from './app/shared/object-collection/shared/badges/my-dspace-status-badge/my-dspace-status-badge.component';
 import { SourceBadge } from './app/shared/object-collection/shared/badges/source-badge/source-badge.component';
+import { ItemAlertsComponent } from './app/item-page/alerts/item-alerts.component';
 
 const DECLARATIONS = [
     LoginPageComponent,
@@ -74,6 +75,7 @@ const DECLARATIONS = [
     BadgesComponent,
     MyDSpaceStatusBadgeComponent,
     SourceBadge,
+    ItemAlertsComponent,
 ];
 
 /**

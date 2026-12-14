@@ -33,6 +33,7 @@ import { NotificationsService } from '../../notifications/notifications.service'
 import { VarDirective } from '../../utils/var.directive';
 import { MyDSpaceActionsComponent } from '../mydspace-actions';
 import { ClaimedTaskActionsLoaderComponent } from './switcher/claimed-task-actions-loader.component';
+import { getItemPageRoute } from '../../../item-page/item-page-routing-paths';
 
 /**
  * This component represents actions related to ClaimedTask object.
@@ -65,6 +66,8 @@ export class ClaimedTaskActionsComponent extends MyDSpaceActionsComponent<Claime
    * The workflow action available for this task
    */
   public actionRD$: Observable<RemoteData<WorkflowAction>>;
+
+  protected readonly  getItemPageRoute = getItemPageRoute;
 
   /**
    * Initialize instance variables
