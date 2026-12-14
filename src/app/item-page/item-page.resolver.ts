@@ -56,8 +56,9 @@ export const itemPageResolver: ResolveFn<RemoteData<Item>> = (
   hardRedirectService: HardRedirectService = inject(HardRedirectService),
 ): Observable<RemoteData<Item>> => {
 
-  const itemRD$ = itemService.findById(
+  const itemRD$ = itemService.findByIdWithProjections(
     route.params.id,
+    ['allLanguages'],
     false,
     true,
     ...getItemPageLinksToFollow(),
