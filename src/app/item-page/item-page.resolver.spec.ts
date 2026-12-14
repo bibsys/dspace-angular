@@ -53,7 +53,7 @@ describe('itemPageResolver', () => {
           },
         });
         itemService = {
-          findById: (_id: string) => createSuccessfulRemoteDataObject$(item),
+          findByIdWithProjections: (_id: string) => createSuccessfulRemoteDataObject$(item),
         };
         store = jasmine.createSpyObj('store', {
           dispatch: {},
