@@ -7,7 +7,7 @@
     translate}}</span>
 </button>
 <button class="btn btn-primary workflow-view ml-1 mt-1 mb-3" data-test="view-btn"
-  ngbTooltip="{{'submission.workflow.generic.view-help' | translate}}"
-  [routerLink]="[getWorkflowItemViewRoute(workflowitem)]">
+        ngbTooltip="{{'submission.workflow.generic.view-help' | translate}}"
+        [routerLink]="[getItemPageRoute(item)]">
   <i class="fa fa-info-circle"></i> {{"submission.workflow.generic.view" | translate}}
 </button>

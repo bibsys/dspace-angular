@@ -3031,6 +3031,14 @@
 
   "item.alerts.withdrawn": "This item has been withdrawn",
 
+  "item.alerts.workspace": "This item is being submitted and has not yet been sent for validation.",
+
+  "item.alerts.workflow": "This item is pending validation and is not yet archived.",
+
+  "item.alerts.workflow-unclaimed": "This item is waiting to be claimed by a reviewer.",
+
+  "item.alerts.status-error": "An error occurred while retrieving the status of this item.",
+
   "item.alerts.reinstate-request": "Request reinstate",
 
   "quality-assurance.event.table.person-who-requested": "Requested by",

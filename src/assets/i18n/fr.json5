@@ -2857,6 +2857,18 @@
   // "item.alerts.withdrawn": "This item has been withdrawn",
   "item.alerts.withdrawn": "Cet Item a été retiré",
 
+  // "item.alerts.workspace": "This item is being submitted and has not yet been sent for validation.",
+  "item.alerts.workspace": "Cet item est en cours de dépôt et n'a pas encore été soumis à validation.",
+
+  // "item.alerts.workflow": "This item is pending validation and is not yet archived.",
+  "item.alerts.workflow": "Cet item est en cours de validation et n'est pas encore archivé.",
+
+  // "item.alerts.workflow-unclaimed": "This item is waiting to be claimed by a reviewer.",
+  "item.alerts.workflow-unclaimed": "Cet item est en attente de prise en charge par un validateur.",
+
+  // "item.alerts.status-error": "An error occurred while retrieving the status of this item.",
+  "item.alerts.status-error": "Une erreur est survenue lors de la récupération du statut de cet item.",
+
   // "item.edit.authorizations.heading": "With this editor you can view and alter the policies of an item, plus alter policies of individual item components: bundles and bitstreams. Briefly, an item is a container of bundles, and bundles are containers of bitstreams. Containers usually have ADD/REMOVE/READ/WRITE policies, while bitstreams only have READ/WRITE policies.",
   "item.edit.authorizations.heading": "Avec cet éditeur, il vous est possible de visualiser et modifier les autorisations d'un Item de même que de modifier les autorisations de ses composants Bundles et Bitstream. En bref, Un Item peut inclure un ou plusieurs Bundle(s) et chaque Bundle peut inclure un ou plusieurs Bitstream(s). Les Items et Bundles ont habituellement des autorisations de type ADD/REMOVE/READ/WRITE alors que les Bitstreams ont uniquement des autorisations READ/WRITE.",
 
