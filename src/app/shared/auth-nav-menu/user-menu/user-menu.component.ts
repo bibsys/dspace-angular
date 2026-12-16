@@ -34,6 +34,8 @@ import { MYDSPACE_ROUTE } from '../../../my-dspace-page/my-dspace-route';
 import { getProcessListRoute } from '../../../process-page/process-page-routing.paths';
 import { ThemedLoadingComponent } from '../../loading/themed-loading.component';
 import { LogOutComponent } from '../../log-out/log-out.component';
+import {AuthorizationDataService} from "../../../core/data/feature-authorization/authorization-data.service";
+import {FeatureID} from "../../../core/data/feature-authorization/feature-id";
 
 /**
  * This component represents the user nav menu.
@@ -70,6 +72,11 @@ export class UserMenuComponent implements OnInit {
   public user$: Observable<EPerson>;
 
   /**
+   * Is the authenticated user is admin ?
+   */
+  public isAdmin$: Observable<boolean>;
+
+  /**
    * The mydspace page route.
    * @type {string}
    */
@@ -94,6 +101,7 @@ export class UserMenuComponent implements OnInit {
     protected store: Store<AppState>,
     protected authService: AuthService,
     public dsoNameService: DSONameService,
+    private authorizationService: AuthorizationDataService,
   ) {
   }
 
@@ -108,6 +116,7 @@ export class UserMenuComponent implements OnInit {
     // set user
     this.user$ = this.authService.getAuthenticatedUserFromStore();
 
+    this.isAdmin$ = this.authorizationService.isAuthorized(FeatureID.AdministratorOf);
   }
 
   /**
