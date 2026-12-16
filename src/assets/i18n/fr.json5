@@ -4490,6 +4490,9 @@
   // "nav.profile": "Profile",
   "nav.profile": "Profil",
 
+  // "nav.myaccount": "My account",
+  "nav.myaccount": "Mon compte",
+
   // "nav.search": "Search",
   "nav.search": "Rechercher",
 
